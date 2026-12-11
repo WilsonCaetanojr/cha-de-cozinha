@@ -5,18 +5,23 @@ import { readFileSync } from 'node:fs';
 const dados = JSON.parse(readFileSync(new URL('../data/produtos.json', import.meta.url), 'utf8'));
 const itens = dados.itens;
 
-test('a lista tem os 45 itens da planilha', () => {
-  assert.equal(itens.length, 45);
+// Estes testes conferem regras, não quantidades: o casal pode incluir ou tirar itens à vontade.
+
+test('a lista tem pelo menos um item', () => {
+  assert.ok(Array.isArray(itens) && itens.length > 0);
 });
 
 test('os ids são únicos', () => {
   assert.equal(new Set(itens.map((i) => i.id)).size, itens.length);
 });
 
-test('cada categoria tem a quantidade combinada no design', () => {
-  const contagem = {};
-  for (const item of itens) contagem[item.categoria] = (contagem[item.categoria] ?? 0) + 1;
-  assert.deepEqual(contagem, { potes: 13, mesa: 11, utensilios: 11, facas: 5, casa: 5 });
+test('toda categoria é uma das cinco do site', () => {
+  const permitidas = ['potes', 'mesa', 'utensilios', 'facas', 'casa'];
+  for (const item of itens) assert.ok(permitidas.includes(item.categoria), `${item.id}: categoria "${item.categoria}"`);
+});
+
+test('todo item tem nome', () => {
+  for (const item of itens) assert.ok(typeof item.nome === 'string' && item.nome.trim(), item.id);
 });
 
 test('todo ASIN tem 10 caracteres maiúsculos ou dígitos', () => {
@@ -26,11 +31,11 @@ test('todo ASIN tem 10 caracteres maiúsculos ou dígitos', () => {
   }
 });
 
-test('itens com mais de um link viram opções do mesmo card', () => {
-  const porNome = (trecho) => itens.find((i) => i.nome.startsWith(trecho));
-  assert.equal(porNome('Jogo americano').opcoes.length, 3);
-  assert.equal(porNome('Argola para guardanapo').opcoes.length, 2);
-  assert.equal(porNome('Porta-copos de pedra').opcoes.length, 2);
+test('as opções de um mesmo item têm produtos diferentes', () => {
+  for (const item of itens) {
+    const asins = item.opcoes.map((o) => o.asin);
+    assert.equal(new Set(asins).size, asins.length, item.id);
+  }
 });
 
 test('a imagem de cada opção aponta para o arquivo local do ASIN', () => {

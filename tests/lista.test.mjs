@@ -34,18 +34,25 @@ test('CATEGORIAS tem "Todos" seguido das cinco categorias na ordem do design', (
   assert.deepEqual(CATEGORIAS.map((c) => c.rotulo), ['Todos', 'Potes', 'Mesa posta', 'Utensílios', 'Facas', 'Casa']);
 });
 
-test('filtrarItens com "todos" devolve todos agrupados na ordem das categorias', () => {
-  const todos = filtrarItens(itens, 'todos');
-  assert.equal(todos.length, 45);
-  const ordem = ['potes', 'mesa', 'utensilios', 'facas', 'casa'];
-  const indices = todos.map((i) => ordem.indexOf(i.categoria));
-  assert.deepEqual(indices, [...indices].sort((a, b) => a - b));
-  assert.equal(todos.find((i) => i.categoria === 'casa').id, 'pano-prato');
+const exemplo = [
+  { id: 'faca-1', categoria: 'facas' },
+  { id: 'pote-1', categoria: 'potes' },
+  { id: 'pano', categoria: 'casa' },
+  { id: 'faca-2', categoria: 'facas' },
+  { id: 'jarra', categoria: 'mesa' },
+  { id: 'pote-2', categoria: 'potes' },
+];
+
+test('filtrarItens com "todos" agrupa pela ordem das categorias e mantém a ordem dentro de cada uma', () => {
+  assert.deepEqual(filtrarItens(exemplo, 'todos').map((i) => i.id), ['pote-1', 'pote-2', 'jarra', 'faca-1', 'faca-2', 'pano']);
 });
 
-test('filtrarItens com uma categoria devolve só os itens dela, na ordem da planilha', () => {
-  const facas = filtrarItens(itens, 'facas');
-  assert.deepEqual(facas.map((i) => i.id), ['faca-santoku', 'faca-pao', 'faca-churrasco', 'afiador', 'chaira']);
+test('filtrarItens com uma categoria devolve só os itens dela, na ordem original', () => {
+  assert.deepEqual(filtrarItens(exemplo, 'facas').map((i) => i.id), ['faca-1', 'faca-2']);
+});
+
+test('filtrarItens com "todos" devolve todos os itens da lista real', () => {
+  assert.equal(filtrarItens(itens, 'todos').length, itens.length);
 });
 
 test('formatarData mostra dia e mês no horário de Brasília', () => {
