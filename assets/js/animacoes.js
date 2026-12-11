@@ -54,13 +54,13 @@ function abertura() {
     fechando = true;
     etapas.forEach(clearTimeout);
     tela.classList.add('abertura--preenchida', 'abertura--abrindo');
-    setTimeout(entrarTopo, 280);
-    setTimeout(terminar, 1000);
+    setTimeout(entrarTopo, 220);
+    setTimeout(terminar, 760);
   };
 
   depoisDoProximoQuadro(() => tela.classList.add('abertura--desenhando'));
-  etapas.push(setTimeout(() => tela.classList.add('abertura--preenchida'), 1450));
-  etapas.push(setTimeout(fechar, 2700));
+  etapas.push(setTimeout(() => tela.classList.add('abertura--preenchida'), 1150));
+  etapas.push(setTimeout(fechar, 2000));
   tela.addEventListener('click', fechar);
   addEventListener('keydown', fechar, { once: true });
 }
@@ -91,3 +91,6 @@ if (!reduzir) {
     }
   }, { passive: true });
 }
+
+// Avisa o script do <head> que as animações carregaram (senão ele mostra a página sem elas).
+window.animacoesProntas = true;

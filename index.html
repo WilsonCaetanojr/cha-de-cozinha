@@ -35,6 +35,10 @@
           raiz.classList.add('com-abertura');
         }
       } catch (e) {}
+      // Garantia: se o script de animação não carregar (internet ruim), mostra a página sem animação.
+      setTimeout(function () {
+        if (!window.animacoesProntas) raiz.classList.remove('com-abertura', 'js');
+      }, 4000);
     })();
   </script>
   <script type="module" src="assets/js/app.js"></script>

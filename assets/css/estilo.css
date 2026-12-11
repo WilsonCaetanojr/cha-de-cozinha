@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(ellipse at 50% 42%, #5E6743 0%, var(--oliva) 48%, var(--oliva-escuro) 100%);
   color: var(--off);
   cursor: pointer;
-  transition: transform .9s cubic-bezier(.7, 0, .2, 1), border-radius .9s cubic-bezier(.7, 0, .2, 1);
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1), border-radius .7s cubic-bezier(.7, 0, .2, 1);
   border-radius: 0 0 0 0 / 0 0 0 0;
 }
 
@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; }
 
 .abertura--desenhando .abertura__petalas path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.2s ease-in-out;
+  transition: stroke-dashoffset 1s ease-in-out;
 }
 .abertura--desenhando .abertura__petalas path:nth-child(2) { transition-delay: .08s; }
 .abertura--desenhando .abertura__petalas path:nth-child(3) { transition-delay: .16s; }
