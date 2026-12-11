@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chá de Cozinha · Nome &amp; Nome</title>
+  <meta name="description" content="Lista de presentes do nosso chá de cozinha. Escolha um presente e traga no dia!">
+  <meta name="theme-color" content="#535B3B">
+
+  <!-- Prévia do link no WhatsApp e redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Chá de Cozinha · Nome &amp; Nome">
+  <meta property="og:description" content="Nossa lista de presentes. Escolha um item e traga no dia do chá!">
+  <meta property="og:image" content="https://wilsoncaetanojr.github.io/cha-de-cozinha/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="assets/css/estilo.css">
+
+  <script>
+    // Decide antes de pintar a tela se a abertura animada aparece (só na primeira visita, sem "reduzir movimento").
+    // Navegadores sem suporte a módulos não rodam os scripts da página: para eles, nada fica escondido.
+    (function () {
+      var raiz = document.documentElement;
+      if (!('noModule' in HTMLScriptElement.prototype)) return;
+      raiz.classList.add('js');
+      try {
+        if (!localStorage.getItem('abertura-vista') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          raiz.classList.add('com-abertura');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/animacoes.js"></script>
+</head>
+<body>
+
+  <!-- ===== Desenhos das flores (usados em toda a página) ===== -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="petala-cinco" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+      <path id="veio-cinco" d="M0 -6 C -2 -16 -1 -29 3 -39"/>
+      <path id="petala-redonda" d="M0 -2 C -15 -8 -17 -33 0 -42 C 17 -33 15 -8 0 -2 Z"/>
+      <path id="folha-oliva" d="M0 0 C 7 -5.5 24 -5.5 34 0 C 24 5.5 7 5.5 0 0 Z"/>
+
+      <symbol id="flor-cinco" viewBox="-50 -50 100 100">
+        <g fill="#FFFEFB" stroke="#D9D2BE" stroke-width="0.9">
+          <use href="#petala-cinco"/>
+          <use href="#petala-cinco" transform="rotate(72)"/>
+          <use href="#petala-cinco" transform="rotate(144)"/>
+          <use href="#petala-cinco" transform="rotate(216)"/>
+          <use href="#petala-cinco" transform="rotate(288)"/>
+        </g>
+        <g fill="none" stroke="#ECE6D5" stroke-width="0.8" stroke-linecap="round">
+          <use href="#veio-cinco"/>
+          <use href="#veio-cinco" transform="rotate(72)"/>
+          <use href="#veio-cinco" transform="rotate(144)"/>
+          <use href="#veio-cinco" transform="rotate(216)"/>
+          <use href="#veio-cinco" transform="rotate(288)"/>
+        </g>
+        <circle r="7" fill="#EBE0AB"/>
+        <circle r="3.2" fill="#D3C074"/>
+        <g fill="#BFA95B">
+          <circle cx="0" cy="-9" r="1.1"/><circle cx="8.6" cy="-2.8" r="1.1"/><circle cx="5.3" cy="7.3" r="1.1"/>
+          <circle cx="-5.3" cy="7.3" r="1.1"/><circle cx="-8.6" cy="-2.8" r="1.1"/>
+        </g>
+      </symbol>
+
+      <symbol id="flor-camadas" viewBox="-50 -50 100 100">
+        <g fill="#F8F5EC" stroke="#D9D2BE" stroke-width="0.9">
+          <use href="#petala-redonda" transform="rotate(0)"/>
+          <use href="#petala-redonda" transform="rotate(45)"/>
+          <use href="#petala-redonda" transform="rotate(90)"/>
+          <use href="#petala-redonda" transform="rotate(135)"/>
+          <use href="#petala-redonda" transform="rotate(180)"/>
+          <use href="#petala-redonda" transform="rotate(225)"/>
+          <use href="#petala-redonda" transform="rotate(270)"/>
+          <use href="#petala-redonda" transform="rotate(315)"/>
+        </g>
+        <g fill="#FFFEFB" stroke="#DED8C6" stroke-width="0.9">
+          <use href="#petala-redonda" transform="rotate(22) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(82) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(142) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(202) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(262) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(322) scale(.64)"/>
+        </g>
+        <circle r="6" fill="#EBE0AB"/>
+        <g fill="#C9B66A">
+          <circle cx="0" cy="-3" r="1.2"/><circle cx="2.8" cy="1.5" r="1.2"/><circle cx="-2.8" cy="1.5" r="1.2"/>
+        </g>
+      </symbol>
+
+      <symbol id="botao" viewBox="-20 -36 40 80">
+        <path d="M0 42 C 2 24 -2 12 0 2" fill="none" stroke="#6B7246" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M0 4 C -9 -2 -10 -20 0 -32 C 10 -20 9 -2 0 4 Z" fill="#FFFEFB" stroke="#D9D2BE" stroke-width="0.9"/>
+        <path d="M0 0 C -4 -8 -4 -20 0 -29" fill="none" stroke="#E8E2D1" stroke-width="0.8"/>
+        <path d="M0 5 C -7 2 -10 -5 -9 -12 C -5 -8 -2 -4 0 5 Z" fill="#7C8455"/>
+        <path d="M0 5 C 7 2 10 -5 9 -12 C 5 -8 2 -4 0 5 Z" fill="#6B7246"/>
+        <use href="#folha-oliva" transform="translate(1 26) rotate(-35) scale(.6)" fill="#8B935F"/>
+      </symbol>
+
+      <symbol id="ramo" viewBox="0 0 200 124">
+        <path d="M6 118 C 52 96 112 62 196 10" fill="none" stroke="#6B7246" stroke-width="1.8" stroke-linecap="round"/>
+        <g stroke="#5E6540" stroke-width="0.5">
+          <use href="#folha-oliva" transform="translate(28 106) rotate(-62)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(40 101) rotate(12)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(62 90) rotate(-70)" fill="#8B935F"/>
+          <use href="#folha-oliva" transform="translate(76 82) rotate(6)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(98 69) rotate(-64)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(114 59) rotate(2)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(136 45) rotate(-58)" fill="#8B935F"/>
+          <use href="#folha-oliva" transform="translate(150 37) rotate(-4)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(172 23) rotate(-48)" fill="#7C8455"/>
+        </g>
+        <path d="M88 76 C 90 82 92 86 92 90 M124 53 C 127 58 128 62 127 66" fill="none" stroke="#6B7246" stroke-width="1"/>
+        <ellipse cx="92" cy="95" rx="4.6" ry="6.2" fill="#3F4529"/>
+        <ellipse cx="127" cy="71" rx="4.2" ry="5.8" fill="#4A5134"/>
+        <ellipse cx="90.6" cy="92.6" rx="1.3" ry="1.8" fill="#6B7246"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Abertura animada (só na primeira visita) ===== -->
+  <div class="abertura" aria-hidden="true">
+    <svg class="abertura__flor" viewBox="-50 -50 100 100">
+      <g class="abertura__petalas">
+        <path pathLength="1" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+        <path pathLength="1" transform="rotate(72)" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+        <path pathLength="1" transform="rotate(144)" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+        <path pathLength="1" transform="rotate(216)" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+        <path pathLength="1" transform="rotate(288)" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+      </g>
+      <g class="abertura__miolo"><circle r="7" fill="#EBE0AB"/><circle r="3.2" fill="#D3C074"/></g>
+    </svg>
+    <p class="abertura__nomes">Nome <span>&amp;</span> Nome</p>
+    <p class="abertura__chamada">Chá de Cozinha</p>
+  </div>
+
+  <!-- ===== Topo ===== -->
+  <header class="topo" id="topo">
+    <div class="topo__flores" aria-hidden="true">
+      <span class="flor-flutuante ramo-canto ramo-canto--esq" data-velocidade="0.08" style="--d:.05s"><svg viewBox="0 0 200 124"><use href="#ramo"/></svg></span>
+      <span class="flor-flutuante ramo-canto ramo-canto--dir" data-velocidade="0.12" style="--d:.2s"><svg viewBox="0 0 200 124"><use href="#ramo"/></svg></span>
+
+      <span class="flor-flutuante" data-velocidade="0.30" style="--x:6%;--y:12%;--tam:clamp(58px,9vw,104px);--rot:-14deg;--d:.15s;--balanco:7s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.18" style="--x:21%;--y:27%;--tam:clamp(26px,3.4vw,44px);--rot:20deg;--d:.35s;--balanco:6s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.42" style="--x:86%;--y:20%;--tam:clamp(64px,9vw,112px);--rot:8deg;--d:.25s;--balanco:8s"><svg viewBox="0 0 100 100"><use href="#flor-camadas"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.22" style="--x:76%;--y:7%;--tam:clamp(30px,3.8vw,48px);--rot:-30deg;--d:.45s;--balanco:6.5s"><svg viewBox="0 0 40 80"><use href="#botao"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.35" style="--x:10%;--y:58%;--tam:clamp(44px,6vw,76px);--rot:32deg;--d:.5s;--balanco:7.5s"><svg viewBox="0 0 100 100"><use href="#flor-camadas"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.26" style="--x:91%;--y:52%;--tam:clamp(36px,5vw,64px);--rot:-8deg;--d:.6s;--balanco:6s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.15" style="--x:4%;--y:80%;--tam:clamp(34px,4.4vw,56px);--rot:-22deg;--d:.7s;--balanco:8.5s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.38" style="--x:80%;--y:76%;--tam:clamp(48px,7vw,90px);--rot:14deg;--d:.8s;--balanco:7s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.2" style="--x:18%;--y:42%;--tam:clamp(26px,3vw,40px);--rot:-40deg;--d:.9s;--balanco:6s"><svg viewBox="0 0 40 80"><use href="#botao"/></svg></span>
+      <span class="flor-flutuante" data-velocidade="0.28" style="--x:94%;--y:36%;--tam:clamp(22px,2.6vw,34px);--rot:0deg;--d:.95s;--balanco:5.5s"><svg viewBox="0 0 100 100"><use href="#flor-cinco"/></svg></span>
+    </div>
+
+    <div class="topo__conteudo">
+      <p class="topo__chamada entra" style="--d:.2s">Chá de Cozinha</p>
+
+      <!-- EDITAR: troque o conteúdo por <img src="assets/img/fotos/casal.jpg" alt="Nome e Nome"> -->
+      <div class="topo__foto entra" style="--d:.35s">
+        <div class="reserva-foto">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-cinco"/></svg>
+          <span>foto de vocês</span>
+        </div>
+      </div>
+
+      <!-- EDITAR: nomes do casal -->
+      <h1 class="topo__nomes entra" style="--d:.5s">Nome <span class="topo__e">&amp;</span> Nome</h1>
+      <!-- EDITAR: data e horário -->
+      <p class="topo__data entra" style="--d:.65s">Sábado · 00 de mês · 16h</p>
+
+      <a class="topo__seta entra" style="--d:.85s" href="#presentes">
+        <span>ver a lista</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <svg class="topo__curva" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 L0 70 C 360 -10 1080 -10 1440 70 L1440 120 Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- ===== Informações do chá ===== -->
+    <section class="info" aria-label="Informações do chá">
+      <div class="info__cartao revelar">
+        <div class="info__item">
+          <span class="rotulo">Quando</span>
+          <!-- EDITAR: data e horário -->
+          <p>Sábado, 00 de mês<br>a partir das 16h</p>
+        </div>
+        <div class="info__item">
+          <span class="rotulo">Onde</span>
+          <!-- EDITAR: local e link do mapa -->
+          <p>Nome do local<br><a href="#" class="link">ver no mapa</a></p>
+        </div>
+        <p class="info__recado">Escolham um presente da lista, comprem onde preferirem e tragam no dia do chá.</p>
+      </div>
+    </section>
+
+    <!-- ===== Lista de presentes ===== -->
+    <section class="presentes" id="presentes" aria-labelledby="titulo-presentes">
+      <header class="secao-titulo revelar">
+        <svg class="secao-titulo__ramo" viewBox="0 0 200 124" aria-hidden="true"><use href="#ramo"/></svg>
+        <h2 id="titulo-presentes">Lista de presentes</h2>
+        <p class="presentes__nota">preços aproximados · atualizados em <span data-atualizado>--/--</span></p>
+      </header>
+
+      <nav class="filtros" aria-label="Categorias">
+        <div class="filtros__trilho" data-filtros></div>
+      </nav>
+
+      <ul class="grade" id="lista" aria-live="polite"></ul>
+      <noscript><p class="aviso">Ative o JavaScript do navegador para ver a lista de presentes.</p></noscript>
+    </section>
+
+    <!-- ===== Um pouco de nós ===== -->
+    <section class="nos" aria-labelledby="titulo-nos">
+      <header class="secao-titulo revelar">
+        <h2 id="titulo-nos">Um pouco de nós</h2>
+      </header>
+      <!-- EDITAR: troque cada .reserva-foto por <img src="assets/img/fotos/1.jpg" alt="..."> -->
+      <div class="nos__fotos">
+        <figure class="moldura revelar" style="--atraso:0ms"><div class="reserva-foto"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-camadas"/></svg><span>foto</span></div></figure>
+        <figure class="moldura moldura--alta revelar" style="--atraso:120ms"><div class="reserva-foto"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-cinco"/></svg><span>foto</span></div></figure>
+        <figure class="moldura revelar" style="--atraso:240ms"><div class="reserva-foto"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-camadas"/></svg><span>foto</span></div></figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <svg class="rodape__flor" viewBox="0 0 100 100" aria-hidden="true"><use href="#flor-cinco"/></svg>
+    <p class="rodape__nomes">Nome <span>&amp;</span> Nome</p>
+    <p>Obrigado por fazer parte deste momento.</p>
+    <!-- EDITAR: link do WhatsApp, ex.: https://wa.me/5511999999999 -->
+    <p><a class="link link--claro" href="#">Dúvidas? Fale com a gente no WhatsApp</a></p>
+    <p class="rodape__aviso">Como associado da Amazon, recebemos por compras qualificadas.</p>
+  </footer>
+
+</body>
+</html>
