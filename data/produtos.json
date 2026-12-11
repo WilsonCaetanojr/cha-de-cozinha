@@ -1,0 +1,565 @@
+{
+  "atualizadoEm": "2026-12-10T12:00:00.000Z",
+  "itens": [
+    {
+      "id": "potes-tampa-bambu",
+      "nome": "Potes herméticos com tampa de bambu (kit c/ 4)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B094S8TXCT",
+          "imagem": "assets/img/produtos/B094S8TXCT.jpg",
+          "preco": 89.16
+        }
+      ]
+    },
+    {
+      "id": "pote-hortalicas",
+      "nome": "Pote hermético para hortaliças",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0GHPQHBQD",
+          "imagem": "assets/img/produtos/B0GHPQHBQD.jpg",
+          "preco": 89.9
+        }
+      ]
+    },
+    {
+      "id": "potes-tempero",
+      "nome": "Potes de tempero (kit)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0FPHCT2PC",
+          "imagem": "assets/img/produtos/B0FPHCT2PC.jpg",
+          "preco": 37.99
+        }
+      ]
+    },
+    {
+      "id": "bowls-com-tampa",
+      "nome": "Bowls com tampa (kit c/ 3)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0C2ZNDWK6",
+          "imagem": "assets/img/produtos/B0C2ZNDWK6.jpg",
+          "preco": 159.9
+        }
+      ]
+    },
+    {
+      "id": "bowls-vidro",
+      "nome": "Bowls de vidro",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0H7L8RSD2",
+          "imagem": "assets/img/produtos/B0H7L8RSD2.jpg",
+          "preco": 117
+        }
+      ]
+    },
+    {
+      "id": "potes-electrolux-kit-6",
+      "nome": "Potes herméticos Electrolux (kit c/ 6)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0DKJYNXM4",
+          "imagem": "assets/img/produtos/B0DKJYNXM4.jpg",
+          "preco": 92.5
+        }
+      ]
+    },
+    {
+      "id": "organizadores-geladeira-kit-3",
+      "nome": "Organizadores de geladeira Electrolux (kit c/ 3)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0DKJZXJYZ",
+          "imagem": "assets/img/produtos/B0DKJZXJYZ.jpg",
+          "preco": 69.9
+        }
+      ]
+    },
+    {
+      "id": "pote-electrolux-1-75l",
+      "nome": "Pote hermético Electrolux 1,75 L",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0DVCY2QHN",
+          "imagem": "assets/img/produtos/B0DVCY2QHN.jpg",
+          "preco": 28.49
+        }
+      ]
+    },
+    {
+      "id": "organizador-geladeira-2-3l",
+      "nome": "Organizador de geladeira Electrolux 2,3 L com escorredor",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0DVCZXRQN",
+          "imagem": "assets/img/produtos/B0DVCZXRQN.jpg",
+          "preco": 32.9
+        }
+      ]
+    },
+    {
+      "id": "organizador-geladeira-5l",
+      "nome": "Organizador de geladeira Electrolux 5 L com escorredor",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0DVDBLX3H",
+          "imagem": "assets/img/produtos/B0DVDBLX3H.jpg",
+          "preco": 52.25
+        }
+      ]
+    },
+    {
+      "id": "potes-electrolux-kit-4",
+      "nome": "Potes herméticos Electrolux 0,6 L (kit c/ 4)",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0FVJWJY56",
+          "imagem": "assets/img/produtos/B0FVJWJY56.jpg",
+          "preco": 98.33
+        }
+      ]
+    },
+    {
+      "id": "porta-ovos",
+      "nome": "Porta-ovos",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B0FPPL35W1",
+          "imagem": "assets/img/produtos/B0FPPL35W1.jpg",
+          "preco": 32.99
+        }
+      ]
+    },
+    {
+      "id": "porta-frios",
+      "nome": "Porta-frios",
+      "categoria": "potes",
+      "opcoes": [
+        {
+          "asin": "B077C1WR4G",
+          "imagem": "assets/img/produtos/B077C1WR4G.jpg",
+          "preco": 18.44
+        }
+      ]
+    },
+    {
+      "id": "jogo-americano",
+      "nome": "Jogo americano (6 lugares)",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0CJYHXCRH",
+          "imagem": "assets/img/produtos/B0CJYHXCRH.jpg",
+          "preco": 66.4
+        },
+        {
+          "asin": "B0HGGTKFCC",
+          "imagem": "assets/img/produtos/B0HGGTKFCC.jpg",
+          "preco": 66.4
+        },
+        {
+          "asin": "B0HC493NJN",
+          "imagem": "assets/img/produtos/B0HC493NJN.jpg",
+          "preco": 66.4
+        }
+      ]
+    },
+    {
+      "id": "toalha-mesa",
+      "nome": "Toalha de mesa",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B09W2XSCV1",
+          "imagem": "assets/img/produtos/B09W2XSCV1.jpg",
+          "preco": 122
+        }
+      ]
+    },
+    {
+      "id": "caminho-mesa",
+      "nome": "Caminho de mesa",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0HRFMYL84",
+          "imagem": "assets/img/produtos/B0HRFMYL84.jpg",
+          "preco": 94.99
+        }
+      ]
+    },
+    {
+      "id": "peneira",
+      "nome": "Peneira",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B09WF8BTF4",
+          "imagem": "assets/img/produtos/B09WF8BTF4.jpg",
+          "preco": 52.18
+        }
+      ]
+    },
+    {
+      "id": "escorredor-macarrao",
+      "nome": "Escorredor de macarrão",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0H8WJBYYL",
+          "imagem": "assets/img/produtos/B0H8WJBYYL.jpg",
+          "preco": 28.99
+        }
+      ]
+    },
+    {
+      "id": "kit-utensilios",
+      "nome": "Kit de utensílios (colheres, espátula, concha)",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0FVM7VJ36",
+          "imagem": "assets/img/produtos/B0FVM7VJ36.jpg",
+          "preco": 169
+        }
+      ]
+    },
+    {
+      "id": "espatula-bolo",
+      "nome": "Espátula para bolo",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086YB37T3",
+          "imagem": "assets/img/produtos/B086YB37T3.jpg",
+          "preco": 29.62
+        }
+      ]
+    },
+    {
+      "id": "pano-prato",
+      "nome": "Pano de prato (kit c/ 3)",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0F6DY2153",
+          "imagem": "assets/img/produtos/B0F6DY2153.jpg",
+          "preco": 92.91
+        }
+      ]
+    },
+    {
+      "id": "argola-guardanapo",
+      "nome": "Argola para guardanapo (kit)",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0GVPPGN7Z",
+          "imagem": "assets/img/produtos/B0GVPPGN7Z.jpg",
+          "preco": 52.15
+        },
+        {
+          "asin": "B0HKH5DXDN",
+          "imagem": "assets/img/produtos/B0HKH5DXDN.jpg",
+          "preco": 52.15
+        }
+      ]
+    },
+    {
+      "id": "porta-copos",
+      "nome": "Porta-copos de pedra (kit)",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0D2S1D3MZ",
+          "imagem": "assets/img/produtos/B0D2S1D3MZ.jpg",
+          "preco": 122.55
+        },
+        {
+          "asin": "B0GZRXTHTZ",
+          "imagem": "assets/img/produtos/B0GZRXTHTZ.jpg",
+          "preco": 122.55
+        }
+      ]
+    },
+    {
+      "id": "luva-termica",
+      "nome": "Luva térmica",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B09XVM5Y7P",
+          "imagem": "assets/img/produtos/B09XVM5Y7P.jpg",
+          "preco": 30.91
+        }
+      ]
+    },
+    {
+      "id": "jarra-suco",
+      "nome": "Jarra de suco",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0GRH9YGNR",
+          "imagem": "assets/img/produtos/B0GRH9YGNR.jpg",
+          "preco": 54.9
+        }
+      ]
+    },
+    {
+      "id": "rolo-massa",
+      "nome": "Rolo de massa",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0GX81BCMR",
+          "imagem": "assets/img/produtos/B0GX81BCMR.jpg",
+          "preco": 23.9
+        }
+      ]
+    },
+    {
+      "id": "descascador",
+      "nome": "Descascador de legumes",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086YHKNR9",
+          "imagem": "assets/img/produtos/B086YHKNR9.jpg",
+          "preco": 47.97
+        }
+      ]
+    },
+    {
+      "id": "medidores",
+      "nome": "Medidores (copo, xícaras e colheres)",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0GWNCPZVK",
+          "imagem": "assets/img/produtos/B0GWNCPZVK.jpg",
+          "preco": 27.9
+        }
+      ]
+    },
+    {
+      "id": "tacas",
+      "nome": "Jogo de taças",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0FBCX4WKZ",
+          "imagem": "assets/img/produtos/B0FBCX4WKZ.jpg",
+          "preco": 240.25
+        }
+      ]
+    },
+    {
+      "id": "colher-bailarina",
+      "nome": "Colher de coquetel (bailarina)",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B09TG1XYL5",
+          "imagem": "assets/img/produtos/B09TG1XYL5.jpg",
+          "preco": 25.65
+        }
+      ]
+    },
+    {
+      "id": "canecas",
+      "nome": "Canecas (conjunto)",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0CK2L8CLH",
+          "imagem": "assets/img/produtos/B0CK2L8CLH.jpg",
+          "preco": 124.45
+        }
+      ]
+    },
+    {
+      "id": "pratos-rasos",
+      "nome": "Pratos rasos (conjunto)",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0BV39DJRT",
+          "imagem": "assets/img/produtos/B0BV39DJRT.jpg",
+          "preco": 280.15
+        }
+      ]
+    },
+    {
+      "id": "tabua-ardosia",
+      "nome": "Tábua de ardósia para servir",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0C11RZCZ5",
+          "imagem": "assets/img/produtos/B0C11RZCZ5.jpg",
+          "preco": 69.87
+        }
+      ]
+    },
+    {
+      "id": "moedor-cafe",
+      "nome": "Moedor de café elétrico",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B07B84G8WX",
+          "imagem": "assets/img/produtos/B07B84G8WX.jpg",
+          "preco": 349
+        }
+      ]
+    },
+    {
+      "id": "balanca",
+      "nome": "Balança de cozinha digital",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0H63LY82S",
+          "imagem": "assets/img/produtos/B0H63LY82S.jpg",
+          "preco": 35.9
+        }
+      ]
+    },
+    {
+      "id": "potes-sobremesa",
+      "nome": "Potes de sobremesa",
+      "categoria": "mesa",
+      "opcoes": [
+        {
+          "asin": "B0GJ7T7Q17",
+          "imagem": "assets/img/produtos/B0GJ7T7Q17.jpg",
+          "preco": 54.05
+        }
+      ]
+    },
+    {
+      "id": "porta-papel-toalha",
+      "nome": "Porta papel toalha",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0F498KPL3",
+          "imagem": "assets/img/produtos/B0F498KPL3.jpg",
+          "preco": 91.88
+        }
+      ]
+    },
+    {
+      "id": "faca-santoku",
+      "nome": "Faca santoku",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B0CJFSPNLY",
+          "imagem": "assets/img/produtos/B0CJFSPNLY.jpg",
+          "preco": 237.29
+        }
+      ]
+    },
+    {
+      "id": "faca-pao",
+      "nome": "Faca para pão",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B0CKHZLWQR",
+          "imagem": "assets/img/produtos/B0CKHZLWQR.jpg",
+          "preco": 159.17
+        }
+      ]
+    },
+    {
+      "id": "faca-churrasco",
+      "nome": "Faca para churrasco e frutas",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B0CKDQ6FG2",
+          "imagem": "assets/img/produtos/B0CKDQ6FG2.jpg",
+          "preco": 123.38
+        }
+      ]
+    },
+    {
+      "id": "afiador",
+      "nome": "Afiador de facas",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B076JKXCPZ",
+          "imagem": "assets/img/produtos/B076JKXCPZ.jpg",
+          "preco": 160.92
+        }
+      ]
+    },
+    {
+      "id": "chaira",
+      "nome": "Chaira",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B0778W6Z8T",
+          "imagem": "assets/img/produtos/B0778W6Z8T.jpg",
+          "preco": 179.12
+        }
+      ]
+    },
+    {
+      "id": "tabletes-lava-loucas",
+      "nome": "Detergente para lava-louças em tabletes",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0FCPSTXH5",
+          "imagem": "assets/img/produtos/B0FCPSTXH5.jpg",
+          "preco": 55.99
+        }
+      ]
+    },
+    {
+      "id": "kit-tabletes-secante",
+      "nome": "Kit tabletes + secante para lava-louças",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0DVCGY4YP",
+          "imagem": "assets/img/produtos/B0DVCGY4YP.jpg",
+          "preco": 77.5
+        }
+      ]
+    },
+    {
+      "id": "cesto-roupa",
+      "nome": "Cesto de roupa dobrável",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0GHPZK43W",
+          "imagem": "assets/img/produtos/B0GHPZK43W.jpg",
+          "preco": 104.4
+        }
+      ]
+    }
+  ]
+}

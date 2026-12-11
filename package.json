@@ -1,0 +1,10 @@
+{
+  "name": "cha-de-cozinha",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "precos": "node scripts/atualizar-precos.mjs",
+    "imagens": "node scripts/baixar-imagens.mjs"
+  }
+}
