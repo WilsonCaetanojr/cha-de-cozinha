@@ -9,25 +9,29 @@ Endereço, depois de publicado: https://wilsoncaetanojr.github.io/cha-de-cozinha
 
 1. No GitHub Desktop: **File → Add Local Repository…** e escolha esta pasta (`cha-de-cozinha`).
 2. Clique em **Publish repository**. Nome: `cha-de-cozinha`. **Desmarque "Keep this code private"**: no plano gratuito, o GitHub Pages só funciona em repositório público.
-3. No site do GitHub, no repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+   - Logo depois de publicar, o GitHub tenta rodar o workflow e **essa primeira execução falha** (aparece um X vermelho e pode chegar um e-mail), porque o Pages ainda não está ligado. É esperado: siga os passos abaixo.
+3. No site do GitHub, no repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Só isso: **não clique** nos modelos de workflow que o GitHub sugere nessa tela, o projeto já tem o seu.
 4. Em **Actions**, abra o workflow **"Site e preços"** e clique em **Run workflow**. Ele atualiza os preços e publica o site (leva uns 5 minutos).
 
 Daí em diante, todo push na `main` publica o site, e todo dia às 6h (horário de Brasília) os preços são atualizados e o site é republicado.
 
 ## Editar o conteúdo
 
-Tudo que é para trocar está marcado com `EDITAR` no `index.html`:
+> **Antes de editar qualquer arquivo, clique em "Fetch origin" e depois em "Pull origin" no GitHub Desktop.** A rotina diária faz commit dos preços quase todo dia; sem puxar essas mudanças antes, você pode ter conflito ao enviar as suas.
 
-- **Nomes, data, horário e local:** no topo, no bloco "Quando/Onde" e no rodapé. Troque também o `<title>` e as tags `og:` no começo do arquivo.
+Tudo que é para trocar está marcado com `EDITAR` no `index.html` (procure por essa palavra):
+
+- **Nomes do casal:** aparecem em 5 lugares: título da aba (`<title>`), `og:title` (prévia do WhatsApp), abertura animada, topo e rodapé.
+- **Data, horário e local:** no topo e no bloco "Quando/Onde".
 - **Foto do casal (topo):** salve em `assets/img/fotos/casal.jpg` e troque o bloco `reserva-foto` do topo por `<img src="assets/img/fotos/casal.jpg" alt="Nome e Nome">`.
 - **"Um pouco de nós":** mesma ideia, com até 3 fotos.
 - **Contato:** link do WhatsApp no rodapé (`https://wa.me/55DDDNUMERO`).
 - **Cores e fontes:** variáveis no começo de `assets/css/estilo.css`.
-- **Prévia do WhatsApp:** `assets/img/og.jpg` (1200 × 630). Gerada a partir de `assets/img/og.svg`.
+- **Prévia do WhatsApp:** `assets/img/og.jpg` (1200 × 630). Para trocar os nomes nela, edite as duas palavras "Nome" no texto de `assets/img/og.svg` e rode `npm run og` (no Mac). **Faça isso antes de mandar o link para alguém:** o WhatsApp guarda a prévia da primeira vez que o link é compartilhado e demora a atualizá-la.
 
 ## A lista
 
-`data/produtos.json` tem os 45 itens (nome, categoria e as opções de cada um, com ASIN, imagem e preço).
+`data/produtos.json` tem todos os itens (nome, categoria e as opções de cada um, com ASIN, imagem e preço).
 Os links para a Amazon são montados em `assets/js/lista.js` sempre com a tag de afiliado `achadin0cb8a3-20`.
 
 Para incluir um item: adicione-o no JSON (o `id` não pode repetir e a `categoria` deve ser `potes`, `mesa`, `utensilios`, `facas` ou `casa`), rode `npm run imagens` para baixar a foto e `npm test` para conferir.
@@ -35,8 +39,8 @@ Para incluir um item: adicione-o no JSON (o `id` não pode repetir e a `categori
 ## Preços
 
 - `npm run precos` lê o preço de cada produto e grava no JSON. Se a Amazon bloquear um produto, o preço anterior é mantido; a data "atualizados em" só avança quando ao menos um preço é lido.
-- O GitHub Actions faz isso todo dia (`.github/workflows/site.yml`). O resumo de cada execução mostra quantos preços foram lidos e quais foram bloqueados.
-- A Amazon às vezes bloqueia os servidores do GitHub. Se isso acontecer com frequência, rode `npm run precos` no seu computador e faça commit do `data/produtos.json`.
+- O GitHub Actions faz isso todo dia (`.github/workflows/site.yml`). O log de cada execução (passo "Atualizar preços") mostra quantos preços foram lidos e quais foram bloqueados.
+- A Amazon às vezes bloqueia os servidores do GitHub. Se isso acontecer com frequência, faça Pull origin, rode `npm run precos` no seu computador e faça commit do `data/produtos.json`.
 - O GitHub desliga rotinas agendadas de repositórios sem atividade por 60 dias. Se isso acontecer, é só reativar em **Actions**.
 
 ### Trocar para a API oficial da Amazon (futuro)
@@ -53,6 +57,7 @@ Precisa de Node 20 ou mais novo.
 
 ```bash
 npm test                         # testes
+npm run og                       # gera a prévia do WhatsApp (macOS)
 python3 -m http.server 8080      # abre em http://localhost:8080
 ```
 
