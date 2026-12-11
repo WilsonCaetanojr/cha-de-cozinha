@@ -48,10 +48,11 @@ function filtrosHtml(itens) {
 }
 
 function ligarFotos(raiz) {
+  // O evento "error" sempre chega depois deste código (imagens carregam de forma assíncrona),
+  // então basta ouvi-lo. Não usar img.complete: em imagens "lazy" ainda não carregadas, alguns
+  // navegadores o informam de jeitos diferentes, e isso trocaria fotos boas pela flor.
   for (const img of raiz.querySelectorAll('.cartao__foto img')) {
-    const marcarSemFoto = () => img.parentElement.classList.add('sem-foto');
-    img.addEventListener('error', marcarSemFoto);
-    if (img.complete && img.naturalWidth === 0) marcarSemFoto();
+    img.addEventListener('error', () => img.parentElement.classList.add('sem-foto'));
   }
 }
 
