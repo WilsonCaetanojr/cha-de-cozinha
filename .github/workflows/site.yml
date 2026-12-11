@@ -1,0 +1,70 @@
+# Publica o site no GitHub Pages e atualiza os preços uma vez por dia.
+# - push na main: só publica.
+# - todo dia às 6h (Brasília) ou pelo botão "Run workflow": atualiza os preços, faz commit se mudou e publica.
+
+name: Site e preços
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  precos:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Atualizar preços
+        run: npm run precos
+        env:
+          PRECO_FONTE: pagina
+      - name: Salvar preços
+        run: |
+          if git diff --quiet data/produtos.json; then
+            echo "Nenhum preço mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/produtos.json
+          git commit -m "chore: atualiza preços"
+          git push
+
+  publicar:
+    needs: precos
+    if: always() && needs.precos.result != 'failure' && needs.precos.result != 'cancelled'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Montar o site
+        run: |
+          mkdir _site
+          cp -r index.html assets data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

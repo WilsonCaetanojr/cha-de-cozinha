@@ -123,7 +123,8 @@ Título, descrição e imagem de prévia (Open Graph) para o link ficar bonito q
 ## Repositório
 
 - Repositório git local em `~/Documents/GitHub/cha-de-cozinha`, branch `main`, com commits prontos. O casal publica pelo GitHub Desktop.
-- Na publicação: repositório `cha-de-cozinha`, público, na conta `WilsonCaetanojr`. Depois, em Settings → Pages, servir a `main` pela raiz e, em Settings → Actions → General, dar permissão de escrita ao workflow, para ele poder fazer commit dos preços. Endereço: `https://wilsoncaetanojr.github.io/cha-de-cozinha/`.
+- Na publicação: repositório `cha-de-cozinha`, público, na conta `WilsonCaetanojr`. Depois, em Settings → Pages, escolher Source: GitHub Actions. Endereço: `https://wilsoncaetanojr.github.io/cha-de-cozinha/`.
+- Na execução, decidimos que o workflow `.github/workflows/site.yml` faz as duas coisas: atualiza os preços e publica o site. Um commit feito pela própria rotina do GitHub pode não disparar a publicação a partir da branch; publicando no mesmo workflow, o site sempre sai com os preços novos.
 
 ## Escolhas minhas (para o casal conferir)
 

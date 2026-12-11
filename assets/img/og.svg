@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><radialGradient id="fundo" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#5E6743"/><stop offset=".5" stop-color="#535B3B"/><stop offset="1" stop-color="#40472C"/></radialGradient><filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E2212" flood-opacity=".28"/></filter>
+      <path id="petala-cinco" d="M0 -3 C -13 -9 -18 -30 -5 -44 C 1 -49 10 -46 13 -39 C 17 -28 11 -10 0 -3 Z"/>
+      <path id="veio-cinco" d="M0 -6 C -2 -16 -1 -29 3 -39"/>
+      <path id="petala-redonda" d="M0 -2 C -15 -8 -17 -33 0 -42 C 17 -33 15 -8 0 -2 Z"/>
+      <path id="folha-oliva" d="M0 0 C 7 -5.5 24 -5.5 34 0 C 24 5.5 7 5.5 0 0 Z"/>
+
+      <symbol id="flor-cinco" viewBox="-50 -50 100 100">
+        <g fill="#FFFEFB" stroke="#D9D2BE" stroke-width="0.9">
+          <use href="#petala-cinco"/>
+          <use href="#petala-cinco" transform="rotate(72)"/>
+          <use href="#petala-cinco" transform="rotate(144)"/>
+          <use href="#petala-cinco" transform="rotate(216)"/>
+          <use href="#petala-cinco" transform="rotate(288)"/>
+        </g>
+        <g fill="none" stroke="#ECE6D5" stroke-width="0.8" stroke-linecap="round">
+          <use href="#veio-cinco"/>
+          <use href="#veio-cinco" transform="rotate(72)"/>
+          <use href="#veio-cinco" transform="rotate(144)"/>
+          <use href="#veio-cinco" transform="rotate(216)"/>
+          <use href="#veio-cinco" transform="rotate(288)"/>
+        </g>
+        <circle r="7" fill="#EBE0AB"/>
+        <circle r="3.2" fill="#D3C074"/>
+        <g fill="#BFA95B">
+          <circle cx="0" cy="-9" r="1.1"/><circle cx="8.6" cy="-2.8" r="1.1"/><circle cx="5.3" cy="7.3" r="1.1"/>
+          <circle cx="-5.3" cy="7.3" r="1.1"/><circle cx="-8.6" cy="-2.8" r="1.1"/>
+        </g>
+      </symbol>
+
+      <symbol id="flor-camadas" viewBox="-50 -50 100 100">
+        <g fill="#F8F5EC" stroke="#D9D2BE" stroke-width="0.9">
+          <use href="#petala-redonda" transform="rotate(0)"/>
+          <use href="#petala-redonda" transform="rotate(45)"/>
+          <use href="#petala-redonda" transform="rotate(90)"/>
+          <use href="#petala-redonda" transform="rotate(135)"/>
+          <use href="#petala-redonda" transform="rotate(180)"/>
+          <use href="#petala-redonda" transform="rotate(225)"/>
+          <use href="#petala-redonda" transform="rotate(270)"/>
+          <use href="#petala-redonda" transform="rotate(315)"/>
+        </g>
+        <g fill="#FFFEFB" stroke="#DED8C6" stroke-width="0.9">
+          <use href="#petala-redonda" transform="rotate(22) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(82) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(142) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(202) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(262) scale(.64)"/>
+          <use href="#petala-redonda" transform="rotate(322) scale(.64)"/>
+        </g>
+        <circle r="6" fill="#EBE0AB"/>
+        <g fill="#C9B66A">
+          <circle cx="0" cy="-3" r="1.2"/><circle cx="2.8" cy="1.5" r="1.2"/><circle cx="-2.8" cy="1.5" r="1.2"/>
+        </g>
+      </symbol>
+
+      <symbol id="botao" viewBox="-20 -36 40 80">
+        <path d="M0 42 C 2 24 -2 12 0 2" fill="none" stroke="#6B7246" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M0 4 C -9 -2 -10 -20 0 -32 C 10 -20 9 -2 0 4 Z" fill="#FFFEFB" stroke="#D9D2BE" stroke-width="0.9"/>
+        <path d="M0 0 C -4 -8 -4 -20 0 -29" fill="none" stroke="#E8E2D1" stroke-width="0.8"/>
+        <path d="M0 5 C -7 2 -10 -5 -9 -12 C -5 -8 -2 -4 0 5 Z" fill="#7C8455"/>
+        <path d="M0 5 C 7 2 10 -5 9 -12 C 5 -8 2 -4 0 5 Z" fill="#6B7246"/>
+        <use href="#folha-oliva" transform="translate(1 26) rotate(-35) scale(.6)" fill="#8B935F"/>
+      </symbol>
+
+      <symbol id="ramo" viewBox="0 0 200 124">
+        <path d="M6 118 C 52 96 112 62 196 10" fill="none" stroke="#6B7246" stroke-width="1.8" stroke-linecap="round"/>
+        <g stroke="#5E6540" stroke-width="0.5">
+          <use href="#folha-oliva" transform="translate(28 106) rotate(-62)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(40 101) rotate(12)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(62 90) rotate(-70)" fill="#8B935F"/>
+          <use href="#folha-oliva" transform="translate(76 82) rotate(6)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(98 69) rotate(-64)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(114 59) rotate(2)" fill="#7C8455"/>
+          <use href="#folha-oliva" transform="translate(136 45) rotate(-58)" fill="#8B935F"/>
+          <use href="#folha-oliva" transform="translate(150 37) rotate(-4)" fill="#98A06C"/>
+          <use href="#folha-oliva" transform="translate(172 23) rotate(-48)" fill="#7C8455"/>
+        </g>
+        <path d="M88 76 C 90 82 92 86 92 90 M124 53 C 127 58 128 62 127 66" fill="none" stroke="#6B7246" stroke-width="1"/>
+        <ellipse cx="92" cy="95" rx="4.6" ry="6.2" fill="#3F4529"/>
+        <ellipse cx="127" cy="71" rx="4.2" ry="5.8" fill="#4A5134"/>
+        <ellipse cx="90.6" cy="92.6" rx="1.3" ry="1.8" fill="#6B7246"/>
+      </symbol>
+    </defs>
+<rect width="1200" height="630" fill="url(#fundo)"/>
+<g filter="url(#sombra)">
+  <use href="#ramo" x="-60" y="-40" width="420" height="260" transform="rotate(14 150 90)"/>
+  <use href="#ramo" x="860" y="400" width="420" height="260" transform="rotate(194 1070 530)"/>
+  <use href="#flor-cinco" x="65" y="65" width="110" height="110" transform="rotate(-12 120 120)"/><use href="#flor-camadas" x="1000" y="70" width="120" height="120" transform="rotate(10 1060 130)"/><use href="#flor-cinco" x="187" y="227" width="46" height="46" transform="rotate(20 210 250)"/>
+  <use href="#flor-camadas" x="68" y="428" width="84" height="84" transform="rotate(30 110 470)"/><use href="#flor-cinco" x="951" y="301" width="58" height="58" transform="rotate(-8 980 330)"/><use href="#flor-cinco" x="1090" y="260" width="40" height="40" transform="rotate(0 1110 280)"/>
+  <use href="#flor-cinco" x="274" y="534" width="52" height="52" transform="rotate(-20 300 560)"/><use href="#flor-cinco" x="859" y="69" width="42" height="42" transform="rotate(15 880 90)"/>
+</g>
+<g fill="#F4F0E6" text-anchor="middle">
+  <text x="600" y="228" font-family="Outfit, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" letter-spacing="10" opacity=".85">CHÁ DE COZINHA</text>
+  <text x="600" y="352" font-family="Playfair Display, Didot, Georgia, serif" font-style="italic" font-size="112">Nome <tspan font-style="normal" font-size="72" fill="#E3D69E">&amp;</tspan> Nome</text>
+  <text x="600" y="430" font-family="Outfit, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" letter-spacing="5" opacity=".9">LISTA DE PRESENTES</text>
+</g>
+</svg>
