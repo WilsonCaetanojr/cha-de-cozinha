@@ -387,6 +387,10 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .cartao__foto img {
+  /* Área fixa de 84% do quadrado: em grade, a altura em % vira "auto" e fotos altas passavam do card */
+  position: absolute;
+  top: 8%;
+  left: 8%;
   width: 84%;
   height: 84%;
   object-fit: contain;
