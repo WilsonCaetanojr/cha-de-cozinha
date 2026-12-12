@@ -228,6 +228,18 @@
       ]
     },
     {
+      "id": "pegador-massa",
+      "nome": "Pegador de massa",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B00164ALC6",
+          "imagem": "assets/img/produtos/B00164ALC6.jpg",
+          "preco": 22.9
+        }
+      ]
+    },
+    {
       "id": "kit-utensilios",
       "nome": "Kit de utensílios (colheres, espátula, concha)",
       "categoria": "utensilios",
@@ -346,6 +358,30 @@
       ]
     },
     {
+      "id": "descascador-batatas",
+      "nome": "Descascador de batatas",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086Y87T4Y",
+          "imagem": "assets/img/produtos/B086Y87T4Y.jpg",
+          "preco": 24.02
+        }
+      ]
+    },
+    {
+      "id": "amassador-batatas",
+      "nome": "Amassador de batatas",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086YHKQQY",
+          "imagem": "assets/img/produtos/B086YHKQQY.jpg",
+          "preco": 61.27
+        }
+      ]
+    },
+    {
       "id": "medidores",
       "nome": "Medidores (copo, xícaras e colheres)",
       "categoria": "utensilios",
@@ -430,6 +466,18 @@
       ]
     },
     {
+      "id": "coador-cafe",
+      "nome": "Coador de café em inox",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B09TG4T8T5",
+          "imagem": "assets/img/produtos/B09TG4T8T5.jpg",
+          "preco": 66.24
+        }
+      ]
+    },
+    {
       "id": "balanca",
       "nome": "Balança de cozinha digital",
       "categoria": "utensilios",
@@ -502,6 +550,18 @@
       ]
     },
     {
+      "id": "faca-legumes",
+      "nome": "Faca para legumes e frutas",
+      "categoria": "facas",
+      "opcoes": [
+        {
+          "asin": "B0CKHYRXNS",
+          "imagem": "assets/img/produtos/B0CKHYRXNS.jpg",
+          "preco": 113.93
+        }
+      ]
+    },
+    {
       "id": "afiador",
       "nome": "Afiador de facas",
       "categoria": "facas",
@@ -558,6 +618,18 @@
           "asin": "B0GHPZK43W",
           "imagem": "assets/img/produtos/B0GHPZK43W.jpg",
           "preco": 104.4
+        }
+      ]
+    },
+    {
+      "id": "solucao-limpeza-robo",
+      "nome": "Solução de limpeza de piso para robô Dreame (1 L)",
+      "categoria": "casa",
+      "opcoes": [
+        {
+          "asin": "B0FCM8YX8D",
+          "imagem": "assets/img/produtos/B0FCM8YX8D.jpg",
+          "preco": 222.94
         }
       ]
     }
