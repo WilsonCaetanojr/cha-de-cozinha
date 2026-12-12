@@ -15,7 +15,7 @@ const ORDEM = CATEGORIAS.map((c) => c.id);
 const reais = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const diaMes = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
-export const linkAfiliado = (asin) => `https://www.amazon.com.br/dp/${asin}?tag=${TAG}`;
+export const linkProduto = (asin) => `https://www.amazon.com.br/dp/${asin}?tag=${TAG}`;
 
 /** "R$ 89" para 89.16; null quando não há preço válido. */
 export function formatarPreco(valor) {

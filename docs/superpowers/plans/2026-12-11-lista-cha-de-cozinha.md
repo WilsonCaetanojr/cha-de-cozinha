@@ -12,11 +12,11 @@
 
 ## Global Constraints
 
-- Link de produto: `https://www.amazon.com.br/dp/<ASIN>?tag=achadin0cb8a3-20`, montado só em `linkAfiliado()`.
+- Link de produto: `https://www.amazon.com.br/dp/<ASIN>?tag=achadin0cb8a3-20`, montado só em `linkProduto()`.
 - Sem dependências npm, sem build. `package.json` só com `"type": "module"` e scripts.
 - Cores: oliva `#535B3B`, oliva escuro `#3F4529`, oliva claro `#8B935F`, off-white `#F4F0E6`, branco `#FFFEFB`, miolo `#E3D69E`, em variáveis CSS.
 - Fontes: Playfair Display (títulos, itálico nos nomes) e Outfit (texto).
-- Textos fixos: recado "Escolham um presente da lista, comprem onde preferirem e tragam no dia do chá."; aviso "Como associado da Amazon, recebemos por compras qualificadas."
+- Textos fixos: recado "Escolham um presente da lista, comprem onde preferirem e tragam no dia do chá."
 - Categorias (ids e rótulos): `potes` Potes · `mesa` Mesa posta · `utensilios` Utensílios · `facas` Facas · `casa` Casa.
 - Espaços reservados: "Nome & Nome", "Sábado · 00 de mês · 16h", "Nome do local", contato e fotos.
 - `prefers-reduced-motion: reduce` desliga a abertura e as animações.
@@ -34,7 +34,7 @@
 ```
 index.html                     página (marcação, sprite SVG das flores)
 assets/css/estilo.css          todo o visual
-assets/js/lista.mjs            funções puras: linkAfiliado, formatarPreco, filtrarItens
+assets/js/lista.mjs            funções puras: linkProduto, formatarPreco, filtrarItens
 assets/js/app.mjs              carrega o JSON e desenha filtros e cards
 assets/js/animacoes.mjs        abertura, revelar ao rolar, parallax das flores
 assets/img/produtos/<ASIN>.jpg imagens dos produtos (600 px)
@@ -110,9 +110,9 @@ tests/*.test.mjs               node:test
 - Test: `tests/lista.test.mjs`
 
 **Interfaces:**
-- Produces: `TAG = 'achadin0cb8a3-20'`, `CATEGORIAS = [{id:'todos',rotulo:'Todos'}, {id:'potes',rotulo:'Potes'}, {id:'mesa',rotulo:'Mesa posta'}, {id:'utensilios',rotulo:'Utensílios'}, {id:'facas',rotulo:'Facas'}, {id:'casa',rotulo:'Casa'}]`, `linkAfiliado(asin): string`, `formatarPreco(valor: number|null): string|null`, `filtrarItens(itens, categoria: string): item[]`, `formatarData(iso: string): string` ("DD/MM").
+- Produces: `TAG = 'achadin0cb8a3-20'`, `CATEGORIAS = [{id:'todos',rotulo:'Todos'}, {id:'potes',rotulo:'Potes'}, {id:'mesa',rotulo:'Mesa posta'}, {id:'utensilios',rotulo:'Utensílios'}, {id:'facas',rotulo:'Facas'}, {id:'casa',rotulo:'Casa'}]`, `linkProduto(asin): string`, `formatarPreco(valor: number|null): string|null`, `filtrarItens(itens, categoria: string): item[]`, `formatarData(iso: string): string` ("DD/MM").
 
-- [ ] **Step 1: Testes**: `linkAfiliado('B094S8TXCT') === 'https://www.amazon.com.br/dp/B094S8TXCT?tag=achadin0cb8a3-20'`; `formatarPreco(89.16) === 'R$ 89'`; `formatarPreco(1234.5) === 'R$ 1.235'`; `formatarPreco(null)` e `formatarPreco(NaN)` → `null`; `filtrarItens(itens,'todos')` devolve todos na ordem das categorias acima; `filtrarItens(itens,'facas')` só facas; `formatarData('2026-12-11T09:00:00Z') === '11/12'`.
+- [ ] **Step 1: Testes**: `linkProduto('B094S8TXCT') === 'https://www.amazon.com.br/dp/B094S8TXCT?tag=achadin0cb8a3-20'`; `formatarPreco(89.16) === 'R$ 89'`; `formatarPreco(1234.5) === 'R$ 1.235'`; `formatarPreco(null)` e `formatarPreco(NaN)` → `null`; `filtrarItens(itens,'todos')` devolve todos na ordem das categorias acima; `filtrarItens(itens,'facas')` só facas; `formatarData('2026-12-11T09:00:00Z') === '11/12'`.
 - [ ] **Step 2: Rodar testes**: esperado FAIL.
 - [ ] **Step 3: Implementar** com `Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })` e data no fuso `America/Sao_Paulo`.
 - [ ] **Step 4: Rodar testes**: esperado PASS.
@@ -127,9 +127,9 @@ tests/*.test.mjs               node:test
 - Consumes: `lista.mjs` (Task 4), `data/produtos.json` (Task 1).
 - Produces: classes que a Task 6 anima: `.abertura`, `.topo`, `.flor-flutuante[data-velocidade]`, `.revelar` (recebe `.visivel`), `#lista` com os cards.
 
-- [ ] **Step 1: `index.html`**: `lang="pt-BR"`, meta viewport, título "Chá de Cozinha · Nome & Nome", Open Graph (título, descrição, `assets/img/og.png`), Google Fonts com `display=swap`. Sprite SVG inline com os símbolos `flor-cinco`, `flor-camadas`, `botao`, `ramo` (desenhos originais). Seções na ordem do spec: abertura, topo (foto em círculo, nomes, data, flores, curva), bloco do chá (quando, onde + "ver no mapa", recado), lista (título, "preços aproximados · atualizados em DD/MM", barra de categorias fixa ao rolar, `#lista`), "Um pouco de nós" (3 espaços de foto), rodapé (nomes, agradecimento, contato reservado, aviso de afiliado). `<noscript>` com link para a planilha não é necessário: mensagem curta pedindo para ativar o JavaScript.
+- [ ] **Step 1: `index.html`**: `lang="pt-BR"`, meta viewport, título "Chá de Cozinha · Nome & Nome", Open Graph (título, descrição, `assets/img/og.png`), Google Fonts com `display=swap`. Sprite SVG inline com os símbolos `flor-cinco`, `flor-camadas`, `botao`, `ramo` (desenhos originais). Seções na ordem do spec: abertura, topo (foto em círculo, nomes, data, flores, curva), bloco do chá (quando, onde + "ver no mapa", recado), lista (título, "preços aproximados · atualizados em DD/MM", barra de categorias fixa ao rolar, `#lista`), "Um pouco de nós" (3 espaços de foto), rodapé (nomes, agradecimento, contato reservado). `<noscript>` com link para a planilha não é necessário: mensagem curta pedindo para ativar o JavaScript.
 - [ ] **Step 2: `estilo.css`**: variáveis de cor, tipografia fluida com `clamp()`, grid de 2 colunas até 699 px, 3 de 700 a 1099 px e 4 a partir de 1100 px. Card branco com raio de 18 px e sombra suave; imagem quadrada com `object-fit: contain` sobre branco; botão oliva "Ver na Amazon"; seletor "Opção 1 / 2 / 3"; foco visível em todos os controles.
-- [ ] **Step 3: `app.mjs`**: busca `data/produtos.json` (`cache: 'no-cache'`), desenha os botões de categoria (`aria-pressed`) e os cards. Imagem com `loading="lazy"`, `width`/`height` e `onerror`, que troca a imagem pelo símbolo de flor. O preço mostra `formatarPreco` + "aprox.", ou "Ver preço na Amazon" se for `null`. O link usa `target="_blank" rel="noopener sponsored"`, e o seletor de opção troca a imagem, o preço e o `href`. Se o JSON falhar, mostra uma mensagem amigável no lugar da lista.
+- [ ] **Step 3: `app.mjs`**: busca `data/produtos.json` (`cache: 'no-cache'`), desenha os botões de categoria (`aria-pressed`) e os cards. Imagem com `loading="lazy"`, `width`/`height` e `onerror`, que troca a imagem pelo símbolo de flor. O preço mostra `formatarPreco` + "aprox.", ou "Ver preço na Amazon" se for `null`. O link usa `target="_blank" rel="noopener"`, e o seletor de opção troca a imagem, o preço e o `href`. Se o JSON falhar, mostra uma mensagem amigável no lugar da lista.
 - [ ] **Step 4: Verificar** com `python3 -m http.server 8080` no navegador do app, em 375 px e 1280 px: 45 cards; filtros funcionando; seletor de opções trocando o link; nenhum "NaN"; todo `href` com `tag=achadin0cb8a3-20` (conferir com `document.querySelectorAll('#lista a[href]')`).
 - [ ] **Step 5: Commit** `feat: página e cards da lista`.
 

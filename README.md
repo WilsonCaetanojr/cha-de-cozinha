@@ -34,7 +34,7 @@ Já preenchido, caso queiram mudar:
 ## A lista
 
 `data/produtos.json` tem todos os itens (nome, categoria e as opções de cada um, com ASIN, imagem e preço).
-Os links para a Amazon são montados em `assets/js/lista.js` sempre com a tag de afiliado `achadin0cb8a3-20`.
+Os links para a Amazon são montados em `assets/js/lista.js` (`linkProduto`), sempre com a tag `achadin0cb8a3-20`.
 
 Para incluir um item: adicione-o no JSON (o `id` não pode repetir e a `categoria` deve ser `potes`, `mesa`, `utensilios`, `facas` ou `casa`), rode `npm run imagens` para baixar a foto e `npm test` para conferir.
 

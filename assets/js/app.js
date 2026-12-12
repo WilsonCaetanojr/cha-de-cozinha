@@ -1,6 +1,6 @@
 // Desenha os filtros e os cards da lista a partir de data/produtos.json.
 
-import { CATEGORIAS, linkAfiliado, formatarPreco, filtrarItens, formatarData, anuncioDoFiltro } from './lista.js';
+import { CATEGORIAS, linkProduto, formatarPreco, filtrarItens, formatarData, anuncioDoFiltro } from './lista.js';
 
 const lista = document.getElementById('lista');
 const trilho = document.querySelector('[data-filtros]');
@@ -37,7 +37,7 @@ function cartaoHtml(item, indice) {
         <h3 class="cartao__nome">${escapar(item.nome)}</h3>
         <p class="cartao__preco">${precoHtml(primeira.preco)}</p>
         ${opcoes}
-        <a class="cartao__botao" href="${linkAfiliado(primeira.asin)}" target="_blank" rel="noopener sponsored">Ver na Amazon<span class="visualmente-oculto">: ${escapar(item.nome)}</span></a>
+        <a class="cartao__botao" href="${linkProduto(primeira.asin)}" target="_blank" rel="noopener">Ver na Amazon<span class="visualmente-oculto">: ${escapar(item.nome)}</span></a>
       </div>
     </li>`;
 }
@@ -73,7 +73,7 @@ function trocarOpcao(botao, itens) {
 
   for (const outro of cartao.querySelectorAll('.opcao')) outro.setAttribute('aria-pressed', String(outro === botao));
   cartao.querySelector('.cartao__preco').innerHTML = precoHtml(opcao.preco);
-  cartao.querySelector('.cartao__botao').href = linkAfiliado(opcao.asin);
+  cartao.querySelector('.cartao__botao').href = linkProduto(opcao.asin);
 
   const foto = cartao.querySelector('.cartao__foto');
   const img = foto.querySelector('img');

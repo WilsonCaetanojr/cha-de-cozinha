@@ -27,7 +27,7 @@ O acesso é baixo, então a hospedagem gratuita do GitHub Pages basta.
 
 - A página demorar a abrir no 4G ou a animação atrasar o acesso à lista.
 - Preço quebrado na tela (vazio, "NaN", zero) quando a Amazon bloquear a leitura.
-- Algum link perder a tag de afiliado `achadin0cb8a3-20`.
+- Algum link perder a tag `achadin0cb8a3-20`.
 - Ficar com cara de template genérico.
 
 ## Restrições
@@ -40,7 +40,7 @@ O acesso é baixo, então a hospedagem gratuita do GitHub Pages basta.
 ## Abordagens consideradas (preço)
 
 1. **Rotina diária no GitHub lendo a página do produto (escolhida).** Um GitHub Action roda uma vez por dia, abre a página de cada produto, lê o preço e grava no arquivo de dados se mudou. Não tem custo nem configuração. O risco é a Amazon bloquear o servidor do GitHub em alguns dias, e aí o site mostra o último preço conhecido.
-2. **Mesma rotina usando a API oficial da Amazon.** É o mais confiável e o que segue as regras do programa de afiliados. Depende da conta de afiliado ganhar acesso à API, o que o casal espera para breve. **Fica para o futuro:** o código de leitura de preço é isolado para que a troca seja só de uma "fonte".
+2. **Mesma rotina usando a API oficial da Amazon.** É o mais confiável e o que segue as regras da Amazon. Depende da conta do casal ganhar acesso à API, o que o casal espera para breve. **Fica para o futuro:** o código de leitura de preço é isolado para que a troca seja só de uma "fonte".
 3. **Atualização rodando no Mac do casal.** Usa a internet de casa (no teste, a Amazon respondeu normalmente), mas só atualiza quando o Mac está ligado. Descartada como principal; serve de plano B se a opção 1 for bloqueada demais.
 
 O casal escolheu a 1, com a 2 prevista para depois.
@@ -48,7 +48,7 @@ O casal escolheu a 1, com a 2 prevista para depois.
 ## Decisões do casal
 
 - Preço exibido como aproximado; fixo no arquivo, com atualização diária automática.
-- A tag de afiliado é deles e permanece em todos os links.
+- A tag `achadin0cb8a3-20` é deles e permanece em todos os links.
 - O convidado leva o presente no dia do chá, então a página tem um bloco com data, horário e local.
 - Estilo visual C (verde oliva) e a estrutura de página mostrada no segundo modelo.
 - Itens com mais de um link ("Opção 1 · 2 · 3") viram um card só, com seletor de opção.
@@ -61,7 +61,7 @@ O casal escolheu a 1, com a 2 prevista para depois.
 4. **Lista de presentes:** subtítulo "preços aproximados · atualizados em DD/MM" e botões de categoria fixos ao rolar (Todos, Potes, Mesa posta, Utensílios, Facas, Casa). Cards com 2 por linha no celular e 3 ou 4 no computador, surgindo em sequência ao rolar.
 5. **Card:** foto do produto sobre branco, nome, "R$ 89 aprox." e botão "Ver na Amazon", que abre numa nova aba. Nos itens com opções, os botões "Opção 1 / 2 / 3" trocam a foto, o preço e o link.
 6. **Um pouco de nós:** três espaços para fotos do casal.
-7. **Rodapé:** nomes, agradecimento, contato para dúvidas (espaço reservado) e o aviso de afiliado exigido pela Amazon.
+7. **Rodapé:** nomes, agradecimento e contato para dúvidas (espaço reservado).
 
 Nomes, data, horário, local, contato e fotos ficam como espaços reservados até o casal enviar. Atenção ao local: se o chá for na casa do casal, vale mostrar só o bairro e o link do mapa, porque a página é pública.
 
@@ -132,7 +132,7 @@ Título, descrição e imagem de prévia (Open Graph) para o link ficar bonito q
 - Categorias e a distribuição dos itens (tabela acima).
 - Preço arredondado para reais inteiros, com "aprox.".
 - A abertura aparece só na primeira visita (lembrada pelo navegador) e pode ser pulada com um toque.
-- Aviso de afiliado no rodapé: "Como associado da Amazon, recebemos por compras qualificadas." É exigência do programa.
+- Rodapé sem texto sobre a Amazon (decisão do casal).
 - Os preços iniciais vêm da leitura de hoje, não da coluna de 10/12 da planilha. Se algum produto não for lido hoje, entra o preço da planilha. Nos itens com opções, cada opção tem o próprio preço.
 - Nome do repositório `cha-de-cozinha`.
 

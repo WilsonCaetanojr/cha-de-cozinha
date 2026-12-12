@@ -493,7 +493,6 @@ button { font: inherit; color: inherit; }
 .rodape__flor { width: 46px; margin-bottom: .3rem; }
 .rodape__nomes { font-family: var(--serifa); font-style: italic; font-size: 2rem; line-height: 1.1; }
 .rodape__nomes span { font-style: normal; color: var(--miolo); font-size: .7em; }
-.rodape__aviso { margin-top: .8rem; font-size: .76rem; opacity: .85; }
 
 /* ---------- Revelar ao rolar ---------- */
 
