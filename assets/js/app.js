@@ -1,10 +1,12 @@
 // Desenha os filtros e os cards da lista a partir de data/produtos.json.
 
-import { CATEGORIAS, linkAfiliado, formatarPreco, filtrarItens, formatarData } from './lista.js';
+import { CATEGORIAS, linkAfiliado, formatarPreco, filtrarItens, formatarData, anuncioDoFiltro } from './lista.js';
 
 const lista = document.getElementById('lista');
 const trilho = document.querySelector('[data-filtros]');
 const atualizado = document.querySelector('[data-atualizado]');
+const anuncio = document.querySelector('[data-anuncio]');
+const rolagem = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 const escapar = (texto) =>
   String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -35,7 +37,7 @@ function cartaoHtml(item, indice) {
         <h3 class="cartao__nome">${escapar(item.nome)}</h3>
         <p class="cartao__preco">${precoHtml(primeira.preco)}</p>
         ${opcoes}
-        <a class="cartao__botao" href="${linkAfiliado(primeira.asin)}" target="_blank" rel="noopener sponsored">Ver na Amazon</a>
+        <a class="cartao__botao" href="${linkAfiliado(primeira.asin)}" target="_blank" rel="noopener sponsored">Ver na Amazon<span class="visualmente-oculto">: ${escapar(item.nome)}</span></a>
       </div>
     </li>`;
 }
@@ -57,9 +59,11 @@ function ligarFotos(raiz) {
 }
 
 function desenhar(itens, categoria) {
-  lista.innerHTML = filtrarItens(itens, categoria).map(cartaoHtml).join('');
+  const visiveis = filtrarItens(itens, categoria);
+  lista.innerHTML = visiveis.map(cartaoHtml).join('');
   ligarFotos(lista);
   document.dispatchEvent(new CustomEvent('lista:desenhada'));
+  return visiveis.length;
 }
 
 function trocarOpcao(botao, itens) {
@@ -100,12 +104,13 @@ async function iniciar() {
     const botao = evento.target.closest('.filtro');
     if (!botao || botao.getAttribute('aria-pressed') === 'true') return;
     for (const outro of trilho.querySelectorAll('.filtro')) outro.setAttribute('aria-pressed', String(outro === botao));
-    desenhar(itens, botao.dataset.categoria);
-    trilho.scrollTo({ left: botao.offsetLeft - (trilho.clientWidth - botao.offsetWidth) / 2, behavior: 'smooth' });
+    const categoria = CATEGORIAS.find((c) => c.id === botao.dataset.categoria);
+    anuncio.textContent = anuncioDoFiltro(desenhar(itens, categoria.id), categoria);
+    trilho.scrollTo({ left: botao.offsetLeft - (trilho.clientWidth - botao.offsetWidth) / 2, behavior: rolagem() });
 
     // Se a pessoa estava no meio da lista, volta para o começo dela.
     const inicioDaLista = lista.getBoundingClientRect().top + scrollY - trilho.offsetHeight - 24;
-    if (scrollY > inicioDaLista) scrollTo({ top: inicioDaLista, behavior: 'smooth' });
+    if (scrollY > inicioDaLista) scrollTo({ top: inicioDaLista, behavior: rolagem() });
   });
 
   lista.addEventListener('click', (evento) => {

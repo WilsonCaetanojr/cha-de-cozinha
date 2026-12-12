@@ -29,5 +29,11 @@ export function filtrarItens(itens, categoria) {
   return [...itens].sort((a, b) => ORDEM.indexOf(a.categoria) - ORDEM.indexOf(b.categoria));
 }
 
+/** Frase lida por leitores de tela quando a pessoa troca de categoria. */
+export function anuncioDoFiltro(qtd, categoria) {
+  if (categoria.id === 'todos') return `Mostrando todos os ${qtd} presentes`;
+  return `Mostrando ${qtd} ${qtd === 1 ? 'presente' : 'presentes'} em ${categoria.rotulo}`;
+}
+
 /** "11/12" a partir de uma data ISO, no horário de Brasília. */
 export const formatarData = (iso) => diaMes.format(new Date(iso));

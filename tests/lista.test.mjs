@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TAG, CATEGORIAS, linkAfiliado, formatarPreco, filtrarItens, formatarData } from '../assets/js/lista.js';
+import { TAG, CATEGORIAS, linkAfiliado, formatarPreco, filtrarItens, formatarData, anuncioDoFiltro } from '../assets/js/lista.js';
 
 const { itens } = JSON.parse(readFileSync(new URL('../data/produtos.json', import.meta.url), 'utf8'));
 
@@ -58,4 +58,11 @@ test('filtrarItens com "todos" devolve todos os itens da lista real', () => {
 test('formatarData mostra dia e mês no horário de Brasília', () => {
   assert.equal(formatarData('2026-12-11T09:00:00Z'), '11/12');
   assert.equal(formatarData('2026-12-11T02:00:00Z'), '10/12');
+});
+
+test('anuncioDoFiltro diz quantos presentes aparecem e em qual categoria', () => {
+  const categoria = (id) => CATEGORIAS.find((c) => c.id === id);
+  assert.equal(anuncioDoFiltro(45, categoria('todos')), 'Mostrando todos os 45 presentes');
+  assert.equal(anuncioDoFiltro(5, categoria('facas')), 'Mostrando 5 presentes em Facas');
+  assert.equal(anuncioDoFiltro(1, categoria('mesa')), 'Mostrando 1 presente em Mesa posta');
 });
