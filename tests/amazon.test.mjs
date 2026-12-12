@@ -17,6 +17,14 @@ test('extrairPreco usa o preço do bloco corePrice quando não há priceToPay', 
   assert.equal(extrairPreco(fixture('preco-offscreen.html')), 52.18);
 });
 
+test('extrairPreco prefere o preço "Por:" (apexPriceToPay) ao "De:" riscado', () => {
+  assert.equal(extrairPreco(fixture('preco-de-por.html')), 89.9);
+});
+
+test('extrairPreco ignora preço riscado no bloco corePrice', () => {
+  assert.equal(extrairPreco(fixture('preco-riscado.html')), 1049.9);
+});
+
 test('extrairPreco devolve null quando a página não tem preço', () => {
   assert.equal(extrairPreco(fixture('sem-preco.html')), null);
   assert.equal(extrairPreco(''), null);

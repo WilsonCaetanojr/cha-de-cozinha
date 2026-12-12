@@ -1,7 +1,8 @@
 // Leitura de preço e imagem a partir do HTML de uma página de produto da Amazon.
 
 const PRECO_A_PAGAR = /a-price-whole">([\d.]+)<span class="a-price-decimal">,<\/span><\/span><span class="a-price-fraction">(\d{2})/;
-const PRECO_OFFSCREEN = /a-offscreen">\s*R\$\s?([\d.]+,\d{2})/;
+// Cada preço do bloco corePrice: atributos do <span class="a-price"> e o valor em "R$ 1.234,56".
+const PRECOS_DO_BLOCO = /<span ([^>]*a-price[^>]*)>\s*<span class="a-offscreen">\s*R\$\s?([\d.]+),(\d{2})/g;
 const JANELA = 1500;
 
 const paraNumero = (inteiro, centavos) => Number(`${inteiro.replaceAll('.', '')}.${centavos}`);
@@ -16,11 +17,11 @@ export function extrairPreco(html) {
 
   const bloco = html.indexOf('id="corePrice');
   if (bloco !== -1) {
-    const achado = html.slice(bloco, bloco + JANELA).match(PRECO_OFFSCREEN);
-    if (achado) {
-      const [inteiro, centavos] = achado[1].split(',');
-      return paraNumero(inteiro, centavos);
-    }
+    // Em páginas antigas o bloco traz "De:" (riscado), "Por:" (apexPriceToPay) e "Você economiza".
+    const precos = [...html.slice(bloco, bloco + JANELA).matchAll(PRECOS_DO_BLOCO)]
+      .filter(([, atributos]) => !atributos.includes('data-a-strike="true"'));
+    const achado = precos.find(([, atributos]) => atributos.includes('apexPriceToPay')) ?? precos[0];
+    if (achado) return paraNumero(achado[2], achado[3]);
   }
 
   return null;
