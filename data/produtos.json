@@ -147,13 +147,13 @@
     },
     {
       "id": "porta-frios",
-      "nome": "Porta-frios",
+      "nome": "Porta-frios de cristal",
       "categoria": "potes",
       "opcoes": [
         {
-          "asin": "B077C1WR4G",
-          "imagem": "assets/img/produtos/B077C1WR4G.jpg",
-          "preco": 18.44
+          "asin": "B0DQ6D4J9N",
+          "imagem": "assets/img/produtos/B0DQ6D4J9N.jpg",
+          "preco": 37.71
         }
       ]
     },
@@ -240,6 +240,42 @@
       ]
     },
     {
+      "id": "colher-massa",
+      "nome": "Colher para massa",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086Y9ZFZT",
+          "imagem": "assets/img/produtos/B086Y9ZFZT.jpg",
+          "preco": 43.22
+        }
+      ]
+    },
+    {
+      "id": "colher-arroz",
+      "nome": "Colher para arroz",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086Y9BL4K",
+          "imagem": "assets/img/produtos/B086Y9BL4K.jpg",
+          "preco": 35.18
+        }
+      ]
+    },
+    {
+      "id": "escumadeira",
+      "nome": "Escumadeira",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086YD8ZHJ",
+          "imagem": "assets/img/produtos/B086YD8ZHJ.jpg",
+          "preco": 56.14
+        }
+      ]
+    },
+    {
       "id": "kit-utensilios",
       "nome": "Kit de utensílios (colheres, espátula, concha)",
       "categoria": "utensilios",
@@ -260,6 +296,18 @@
           "asin": "B086YB37T3",
           "imagem": "assets/img/produtos/B086YB37T3.jpg",
           "preco": 29.62
+        }
+      ]
+    },
+    {
+      "id": "espatula-fritura",
+      "nome": "Espátula para fritura",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B0HC4K64WQ",
+          "imagem": "assets/img/produtos/B0HC4K64WQ.jpg",
+          "preco": 45.31
         }
       ]
     },
@@ -378,6 +426,18 @@
           "asin": "B086YHKQQY",
           "imagem": "assets/img/produtos/B086YHKQQY.jpg",
           "preco": 61.27
+        }
+      ]
+    },
+    {
+      "id": "fatiador-queijo",
+      "nome": "Fatiador de queijo",
+      "categoria": "utensilios",
+      "opcoes": [
+        {
+          "asin": "B086Y9ZDZG",
+          "imagem": "assets/img/produtos/B086Y9ZDZG.jpg",
+          "preco": 55.1
         }
       ]
     },
