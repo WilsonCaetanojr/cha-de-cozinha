@@ -113,8 +113,9 @@ São baixadas uma vez, a partir da página de cada produto (imagem principal), n
 - `scripts/atualizar-precos.mjs` (Node 20, sem dependências) lê `data/produtos.json` e consulta cada ASIN pela "fonte" configurada. Grava preço e data só quando a leitura dá certo.
 - **Fonte "página"** (`scripts/fontes/pagina.mjs`): abre `amazon.com.br/dp/<ASIN>` com cabeçalhos de navegador e lê o preço principal de compra. Se encontrar captcha, erro ou nenhum preço, devolve "sem preço" e o valor anterior é mantido. Faz uma pausa de alguns segundos entre os produtos.
 - **Fonte "api"** (futura, `scripts/fontes/api.mjs`): mesma interface, `buscarPreco(asin) → { preco } | null`. A escolha é feita pela variável `PRECO_FONTE`, e as credenciais vão nos "secrets" do GitHub.
-- `.github/workflows/atualizar-precos.yml`: roda todo dia às 6h de Brasília e também pode ser disparado à mão. Faz commit de `data/produtos.json` só se algo mudou, e o GitHub Pages republica sozinho.
-- `atualizadoEm` só avança quando ao menos um preço foi lido com sucesso. O resumo de cada execução informa quantos preços foram lidos e quantos foram bloqueados.
+- `.github/workflows/site.yml`: roda todo dia às 6h de Brasília e também pode ser disparado à mão. Faz commit de `data/produtos.json` só se algo mudou e, no mesmo workflow, publica o site no GitHub Pages. Um push na `main` só publica.
+- A leitura para de consultar aos 15 minutos (o job tem 20) e salva o que já leu; os produtos que ficaram de fora mantêm o preço anterior e entram na próxima execução.
+- `atualizadoEm` só avança quando ao menos um preço foi lido com sucesso. O resumo de cada execução, no log e na página da execução no GitHub, informa quantos preços foram lidos, quais ficaram sem leitura e quais não foram consultados.
 
 ## Prévia no WhatsApp
 

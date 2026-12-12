@@ -11,10 +11,9 @@ on:
     - cron: '0 9 * * *'
   workflow_dispatch:
 
+# Cada job recebe só o que precisa (abaixo).
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: site
@@ -24,7 +23,10 @@ jobs:
   precos:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    # O script para de consultar aos 15 minutos e salva o que leu (scripts/atualizar-precos.mjs).
     timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,8 +51,13 @@ jobs:
 
   publicar:
     needs: precos
-    if: always() && needs.precos.result != 'failure' && needs.precos.result != 'cancelled'
+    # Publica quando "precos" deu certo ou foi pulado (push na main); não publica se ele falhou ou estourou o tempo.
+    if: ${{ !cancelled() && (needs.precos.result == 'success' || needs.precos.result == 'skipped') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

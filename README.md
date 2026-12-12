@@ -39,7 +39,7 @@ Para incluir um item: adicione-o no JSON (o `id` não pode repetir e a `categori
 ## Preços
 
 - `npm run precos` lê o preço de cada produto e grava no JSON. Se a Amazon bloquear um produto, o preço anterior é mantido; a data "atualizados em" só avança quando ao menos um preço é lido.
-- O GitHub Actions faz isso todo dia (`.github/workflows/site.yml`). O log de cada execução (passo "Atualizar preços") mostra quantos preços foram lidos e quais foram bloqueados.
+- O GitHub Actions faz isso todo dia (`.github/workflows/site.yml`). A página de cada execução (em **Actions**) mostra um resumo: quantos preços foram lidos, quais ficaram sem leitura e quais não foram consultados por falta de tempo. Quem fica sem leitura mantém o preço anterior.
 - A Amazon às vezes bloqueia os servidores do GitHub. Se isso acontecer com frequência, faça Pull origin, rode `npm run precos` no seu computador e faça commit do `data/produtos.json`.
 - O GitHub desliga rotinas agendadas de repositórios sem atividade por 60 dias. Se isso acontecer, é só reativar em **Actions**.
 
