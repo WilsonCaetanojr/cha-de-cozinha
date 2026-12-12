@@ -177,8 +177,8 @@ button { font: inherit; color: inherit; }
 }
 
 @keyframes balanco {
-  from { transform: rotate(-4deg) translateY(0); }
-  to { transform: rotate(4deg) translateY(-6px); }
+  from { transform: rotate(-6deg) translate(-3px, 0); }
+  to { transform: rotate(6deg) translate(3px, -12px); }
 }
 
 .ramo-canto { width: clamp(190px, 30vw, 400px); }
@@ -208,20 +208,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid rgba(246, 242, 234, .55);
   box-shadow: 0 0 0 8px rgba(246, 242, 234, .07), 0 24px 50px rgba(20, 24, 10, .35);
 }
-.topo__foto > img, .topo__foto > .reserva-foto { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-
-.reserva-foto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  background: rgba(246, 242, 234, .08);
-  font-size: .62rem;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-}
-.reserva-foto svg { width: 28%; opacity: .9; }
+.topo__foto > img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
 .topo__nomes {
   font-family: var(--serifa);
@@ -465,11 +452,12 @@ button { font: inherit; color: inherit; }
 /* ---------- Um pouco de nós ---------- */
 
 .nos { padding: clamp(2rem, 6vw, 4rem) 1rem clamp(3.5rem, 9vw, 6rem); }
+/* Celular: a foto larga em cima e duas em arco embaixo. A partir de 700 px: as três numa linha, da mesma altura. */
 .nos__fotos {
-  max-width: 880px;
+  max-width: 960px;
   margin: 1.8rem auto 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: clamp(.6rem, 2vw, 1.4rem);
   align-items: center;
 }
@@ -482,10 +470,17 @@ button { font: inherit; color: inherit; }
   box-shadow: var(--sombra);
   border: 6px solid var(--branco);
 }
-.moldura--alta { aspect-ratio: 3 / 4.6; }
-.moldura img, .moldura .reserva-foto { width: 100%; height: 100%; object-fit: cover; }
-.moldura .reserva-foto { color: var(--oliva-claro); background: transparent; }
-.moldura .reserva-foto svg { width: 40%; }
+.moldura img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.moldura--larga {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+  border-radius: 50% 50% 3px 3px / 42% 42% 3px 3px;
+}
+@media (min-width: 700px) {
+  /* 4:3 com 1,78 de largura tem a mesma altura que 3:4 com 1 */
+  .nos__fotos { grid-template-columns: 1.78fr 1fr 1fr; }
+  .moldura--larga { grid-column: auto; }
+}
 
 /* ---------- Rodapé ---------- */
 

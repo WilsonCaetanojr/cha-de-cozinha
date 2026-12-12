@@ -89,9 +89,14 @@
   <use href="#flor-camadas" x="68" y="428" width="84" height="84" transform="rotate(30 110 470)"/><use href="#flor-cinco" x="951" y="301" width="58" height="58" transform="rotate(-8 980 330)"/><use href="#flor-cinco" x="1090" y="260" width="40" height="40" transform="rotate(0 1110 280)"/>
   <use href="#flor-cinco" x="274" y="534" width="52" height="52" transform="rotate(-20 300 560)"/><use href="#flor-cinco" x="859" y="69" width="42" height="42" transform="rotate(15 880 90)"/>
 </g>
+<clipPath id="recorte-foto"><circle cx="600" cy="200" r="125"/></clipPath>
+<circle cx="600" cy="200" r="135" fill="none" stroke="#F4F0E6" stroke-opacity=".55" stroke-width="1.5"/>
+<g filter="url(#sombra)">
+  <!-- npm run og embute esta foto na imagem final (scripts/gerar-og.sh) -->
+  <image href="fotos/casal.jpg" x="475" y="75" width="250" height="250" preserveAspectRatio="xMidYMid slice" clip-path="url(#recorte-foto)"/>
+</g>
 <g fill="#F4F0E6" text-anchor="middle">
-  <text x="600" y="228" font-family="Outfit, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" letter-spacing="10" opacity=".85">CHÁ DE COZINHA</text>
-  <text x="600" y="352" font-family="Playfair Display, Didot, Georgia, serif" font-style="italic" font-size="112">Nome <tspan font-style="normal" font-size="72" fill="#E3D69E">&amp;</tspan> Nome</text>
-  <text x="600" y="430" font-family="Outfit, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" letter-spacing="5" opacity=".9">LISTA DE PRESENTES</text>
+  <text x="600" y="452" font-family="Playfair Display, Didot, Georgia, serif" font-style="italic" font-size="96">Will <tspan font-style="normal" font-size="62" fill="#E3D69E">&amp;</tspan> Gaby</text>
+  <text x="600" y="515" font-family="Outfit, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="6" opacity=".85">CHÁ DE COZINHA · LISTA DE PRESENTES</text>
 </g>
 </svg>

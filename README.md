@@ -19,15 +19,17 @@ Daí em diante, todo push na `main` publica o site, e todo dia às 6h (horário 
 
 > **Antes de editar qualquer arquivo, clique em "Fetch origin" e depois em "Pull origin" no GitHub Desktop.** A rotina diária faz commit dos preços quase todo dia; sem puxar essas mudanças antes, você pode ter conflito ao enviar as suas.
 
-Tudo que é para trocar está marcado com `EDITAR` no `index.html` (procure por essa palavra):
+O que ainda falta preencher está marcado com `EDITAR` no `index.html` (procure por essa palavra):
 
-- **Nomes do casal:** aparecem em 5 lugares: título da aba (`<title>`), `og:title` (prévia do WhatsApp), abertura animada, topo e rodapé.
 - **Data, horário e local:** no topo e no bloco "Quando/Onde".
-- **Foto do casal (topo):** salve em `assets/img/fotos/casal.jpg` e troque o bloco `reserva-foto` do topo por `<img src="assets/img/fotos/casal.jpg" alt="Nome e Nome">`.
-- **"Um pouco de nós":** mesma ideia, com até 3 fotos.
 - **Contato:** link do WhatsApp no rodapé (`https://wa.me/55DDDNUMERO`).
+
+Já preenchido, caso queiram mudar:
+
+- **Nomes do casal:** aparecem em 5 lugares do `index.html`: título da aba (`<title>`), `og:title` (prévia do WhatsApp), abertura animada, topo e rodapé.
+- **Fotos:** ficam em `assets/img/fotos/`. `casal.jpg` é a do círculo do topo (quadrada, 600 × 600). Em "Um pouco de nós", `1.jpg` é horizontal (moldura larga) e `2.jpg` e `3.jpg` são verticais na proporção 3:4 (900 × 1200). Para trocar, substitua o arquivo mantendo nome e proporção, e ajuste o `alt` no `index.html`.
 - **Cores e fontes:** variáveis no começo de `assets/css/estilo.css`.
-- **Prévia do WhatsApp:** `assets/img/og.jpg` (1200 × 630). Para trocar os nomes nela, edite as duas palavras "Nome" no texto de `assets/img/og.svg` e rode `npm run og` (no Mac). **Faça isso antes de mandar o link para alguém:** o WhatsApp guarda a prévia da primeira vez que o link é compartilhado e demora a atualizá-la.
+- **Prévia do WhatsApp:** `assets/img/og.jpg` (1200 × 630), com a foto `casal.jpg` e os nomes. Se mudar a foto ou os nomes (texto em `assets/img/og.svg`), rode `npm run og` (no Mac). **Faça isso antes de mandar o link para alguém:** o WhatsApp guarda a prévia da primeira vez que o link é compartilhado e demora a atualizá-la.
 
 ## A lista
 
@@ -70,6 +72,7 @@ assets/js/lista.js         funções da lista (link, preço, filtros)
 assets/js/app.js           desenha filtros e cards
 assets/js/animacoes.js     abertura, entrada ao rolar, movimento das flores
 assets/img/produtos/       fotos dos produtos
+assets/img/fotos/          fotos do casal
 data/produtos.json         lista e preços
 scripts/                   atualização de preços e download de fotos
 tests/                     testes (node --test)
