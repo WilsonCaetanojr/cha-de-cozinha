@@ -74,8 +74,6 @@ if (!reduzir) {
   let topoVisivel = true;
   let agendado = false;
 
-  new IntersectionObserver(([entrada]) => { topoVisivel = entrada.isIntersecting; }).observe(topo);
-
   const mover = () => {
     agendado = false;
     const y = scrollY;
@@ -83,6 +81,12 @@ if (!reduzir) {
       flor.style.transform = `translate3d(0, ${(y * Number(flor.dataset.velocidade)).toFixed(1)}px, 0)`;
     }
   };
+
+  // Ao voltar a aparecer, reposiciona: um salto de rolagem (recarregar, voltar ao topo) chega antes deste aviso.
+  new IntersectionObserver(([entrada]) => {
+    topoVisivel = entrada.isIntersecting;
+    if (topoVisivel) requestAnimationFrame(mover);
+  }).observe(topo);
 
   addEventListener('scroll', () => {
     if (topoVisivel && !agendado) {
