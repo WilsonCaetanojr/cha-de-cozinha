@@ -27,7 +27,7 @@ O que ainda falta preencher está marcado com `EDITAR` no `index.html` (procure 
 Já preenchido, caso queiram mudar:
 
 - **Nomes do casal:** aparecem em 5 lugares do `index.html`: título da aba (`<title>`), `og:title` (prévia do WhatsApp), abertura animada, topo e rodapé.
-- **Fotos:** ficam em `assets/img/fotos/`. `casal.jpg` é a do círculo do topo (quadrada, 600 × 600). Em "Um pouco de nós", `1.jpg` é horizontal (moldura larga) e `2.jpg` e `3.jpg` são verticais na proporção 3:4 (900 × 1200). Para trocar, substitua o arquivo mantendo nome e proporção, e ajuste o `alt` no `index.html`.
+- **Fotos:** ficam em `assets/img/fotos/`. `casal.jpg` é a do círculo do topo (quadrada, 600 × 600). Em "Um pouco de nós", `1.jpg`, `2.jpg` e `3.jpg` são verticais na proporção 3:4 (900 × 1200); a do meio (`2.jpg`) aparece mais alta no computador, com as laterais um pouco cortadas. Para trocar, substitua o arquivo mantendo nome e proporção, e ajuste o `alt` no `index.html`.
 - **Cores e fontes:** variáveis no começo de `assets/css/estilo.css`.
 - **Prévia do WhatsApp:** `assets/img/og.jpg` (1200 × 630), com a foto `casal.jpg` e os nomes. Se mudar a foto ou os nomes (texto em `assets/img/og.svg`), rode `npm run og` (no Mac). **Faça isso antes de mandar o link para alguém:** o WhatsApp guarda a prévia da primeira vez que o link é compartilhado e demora a atualizá-la.
 

@@ -452,9 +452,9 @@ button { font: inherit; color: inherit; }
 /* ---------- Um pouco de nós ---------- */
 
 .nos { padding: clamp(2rem, 6vw, 4rem) 1rem clamp(3.5rem, 9vw, 6rem); }
-/* Celular: a foto larga em cima e duas em arco embaixo. A partir de 700 px: as três numa linha, da mesma altura. */
+/* Celular: a primeira foto grande em cima e as outras duas lado a lado. A partir de 700 px: as três numa linha, a do meio mais alta. */
 .nos__fotos {
-  max-width: 960px;
+  max-width: 880px;
   margin: 1.8rem auto 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -471,15 +471,11 @@ button { font: inherit; color: inherit; }
   border: 6px solid var(--branco);
 }
 .moldura img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.moldura--larga {
-  grid-column: 1 / -1;
-  aspect-ratio: 4 / 3;
-  border-radius: 50% 50% 3px 3px / 42% 42% 3px 3px;
-}
+.nos__fotos > .moldura:first-child { grid-column: 1 / -1; }
 @media (min-width: 700px) {
-  /* 4:3 com 1,78 de largura tem a mesma altura que 3:4 com 1 */
-  .nos__fotos { grid-template-columns: 1.78fr 1fr 1fr; }
-  .moldura--larga { grid-column: auto; }
+  .nos__fotos { grid-template-columns: repeat(3, 1fr); }
+  .nos__fotos > .moldura:first-child { grid-column: auto; }
+  .moldura--alta { aspect-ratio: 3 / 4.6; }
 }
 
 /* ---------- Rodapé ---------- */
