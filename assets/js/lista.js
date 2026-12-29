@@ -1,6 +1,6 @@
 // Funções puras da lista de presentes. Usadas pela página e pelos testes (node --test).
 
-export const TAG = 'achadin0cb8a3-20';
+export const TAG = 'achadinh0e664-20';
 
 export const CATEGORIAS = [
   { id: 'todos', rotulo: 'Todos' },

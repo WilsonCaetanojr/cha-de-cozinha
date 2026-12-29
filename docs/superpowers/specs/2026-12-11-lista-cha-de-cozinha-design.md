@@ -27,13 +27,13 @@ O acesso é baixo, então a hospedagem gratuita do GitHub Pages basta.
 
 - A página demorar a abrir no 4G ou a animação atrasar o acesso à lista.
 - Preço quebrado na tela (vazio, "NaN", zero) quando a Amazon bloquear a leitura.
-- Algum link perder a tag `achadin0cb8a3-20`.
+- Algum link perder a tag `achadinh0e664-20`.
 - Ficar com cara de template genérico.
 
 ## Restrições
 
 - Site 100% estático (HTML, CSS, JS), servido pelo GitHub Pages a partir da branch `main`, raiz do repositório. No plano gratuito, o repositório precisa ser público.
-- Todos os links seguem o formato `https://www.amazon.com.br/dp/<ASIN>?tag=achadin0cb8a3-20`, exatamente como na planilha.
+- Todos os links seguem o formato `https://www.amazon.com.br/dp/<ASIN>?tag=achadinh0e664-20`, exatamente como na planilha.
 - O navegador não consegue ler a Amazon (bloqueio entre sites), por isso os preços ficam gravados num arquivo e são atualizados fora do navegador.
 - A Amazon bloqueia acessos automáticos com frequência, especialmente vindos de servidores.
 
@@ -48,7 +48,7 @@ O casal escolheu a 1, com a 2 prevista para depois.
 ## Decisões do casal
 
 - Preço exibido como aproximado; fixo no arquivo, com atualização diária automática.
-- A tag `achadin0cb8a3-20` é deles e permanece em todos os links.
+- A tag `achadinh0e664-20` é deles e permanece em todos os links.
 - O convidado leva o presente no dia do chá, então a página tem um bloco com data, horário e local.
 - Estilo visual C (verde oliva) e a estrutura de página mostrada no segundo modelo.
 - Itens com mais de um link ("Opção 1 · 2 · 3") viram um card só, com seletor de opção.

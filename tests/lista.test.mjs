@@ -6,13 +6,13 @@ import { TAG, CATEGORIAS, linkProduto, formatarPreco, filtrarItens, formatarData
 const { itens } = JSON.parse(readFileSync(new URL('../data/produtos.json', import.meta.url), 'utf8'));
 
 test('linkProduto monta o link da Amazon com a tag do casal', () => {
-  assert.equal(TAG, 'achadin0cb8a3-20');
-  assert.equal(linkProduto('B094S8TXCT'), 'https://www.amazon.com.br/dp/B094S8TXCT?tag=achadin0cb8a3-20');
+  assert.equal(TAG, 'achadinh0e664-20');
+  assert.equal(linkProduto('B094S8TXCT'), 'https://www.amazon.com.br/dp/B094S8TXCT?tag=achadinh0e664-20');
 });
 
 test('todo produto da lista gera link com a tag', () => {
   for (const item of itens) {
-    for (const opcao of item.opcoes) assert.ok(linkProduto(opcao.asin).endsWith('?tag=achadin0cb8a3-20'));
+    for (const opcao of item.opcoes) assert.ok(linkProduto(opcao.asin).endsWith('?tag=achadinh0e664-20'));
   }
 });
 
